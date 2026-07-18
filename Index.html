@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart KUA - Portal Layanan & Hukum Perkawinan Islam</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #fcfdfd;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-slate-800">
+
+  <!-- Upper Banner -->
+  <div class="bg-[#0f172a] text-white py-2 px-4 text-center text-[10px] md:text-xs font-semibold tracking-wider flex items-center justify-center gap-2">
+    <i data-lucide="building-2" class="w-4 h-4 text-teal-400"></i>
+    SISTEM KONSULTASI DIGITAL HUKUM PERKAWINAN ISLAM & LAYANAN ADMINISTRASI KUA MODERN
+  </div>
+
+  <div class="max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex-1 space-y-6">
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-gray-100">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="bg-teal-600 text-white px-2.5 py-1 text-[9px] font-bold uppercase rounded-md tracking-widest shadow-2xs">
+            KEMENTERIAN AGAMA RI (APPS SCRIPT VERSION)
+          </span>
+          <span class="bg-amber-100 text-amber-800 px-2.5 py-1 text-[9px] font-bold uppercase rounded-md tracking-widest">
+            KHI & PMA 24/2024
+          </span>
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-gray-900 tracking-tight flex items-center gap-2">
+          Smart KUA <span class="text-teal-600 font-medium">Portal</span>
+        </h1>
+        <p class="text-xs text-gray-500 max-w-xl">
+          Aplikasi terintegrasi untuk pendaftaran nikah, kalkulasi waris syariah, penentuan wali nasab, dan direktori KUA Kota Banjarbaru berbasis Google Apps Script.
+        </p>
+      </div>
+
+      <!-- Header Badges -->
+      <div class="flex items-center gap-3">
+        <div class="bg-white px-3.5 py-2 rounded-xl border border-gray-100 shadow-2xs flex items-center gap-2">
+          <i data-lucide="heart" class="w-4 h-4 text-rose-500 fill-rose-500"></i>
+          <div>
+            <span class="text-[9px] text-gray-400 uppercase tracking-widest block font-bold">Keluarga</span>
+            <span class="text-xs font-bold text-gray-800">Sakinah</span>
+          </div>
+        </div>
+        <div class="bg-white px-3.5 py-2 rounded-xl border border-gray-100 shadow-2xs flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-teal-600"></i>
+          <div>
+            <span class="text-[9px] text-gray-400 uppercase tracking-widest block font-bold">Asas</span>
+            <span class="text-xs font-bold text-gray-800">Keadilan</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="bg-white p-2 rounded-2xl border border-gray-100 shadow-2xs flex flex-wrap gap-1.5">
+      <button onclick="switchTab('waris')" id="tab-waris" class="tab-btn flex items-center gap-2 px-4.5 py-3 rounded-xl text-xs font-bold transition-all duration-200 bg-teal-600 text-white shadow-xs">
+        <i data-lucide="calculator" class="w-4 h-4"></i>
+        Kalkulator Waris
+      </button>
+      <button onclick="switchTab('checklist')" id="tab-checklist" class="tab-btn flex items-center gap-2 px-4.5 py-3 rounded-xl text-xs font-bold transition-all duration-200 text-gray-500 hover:text-gray-900 hover:bg-gray-50">
+        <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+        Alur & Syarat Nikah
+      </button>
+      <button onclick="switchTab('wali')" id="tab-wali" class="tab-btn flex items-center gap-2 px-4.5 py-3 rounded-xl text-xs font-bold transition-all duration-200 text-gray-500 hover:text-gray-900 hover:bg-gray-50">
+        <i data-lucide="users" class="w-4 h-4"></i>
+        Wali Nikah Checker
+      </button>
+      <button onclick="switchTab('kua')" id="tab-kua" class="tab-btn flex items-center gap-2 px-4.5 py-3 rounded-xl text-xs font-bold transition-all duration-200 text-gray-500 hover:text-gray-900 hover:bg-gray-50">
+        <i data-lucide="map-pin" class="w-4 h-4"></i>
+        Direktori KUA Banjarbaru
+      </button>
+      <button onclick="switchTab('submit')" id="tab-submit" class="tab-btn flex items-center gap-2 px-4.5 py-3 rounded-xl text-xs font-bold transition-all duration-200 text-gray-500 hover:text-gray-900 hover:bg-gray-50">
+        <i data-lucide="file-text" class="w-4 h-4"></i>
+        Simulasi Pendaftaran
+      </button>
+    </div>
+
+    <!-- Active Panels -->
+    <main>
+      
+      <!-- TAB: Kalkulator Waris -->
+      <section id="panel-waris" class="panel-section grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Input Panel -->
+        <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-gray-100 shadow-xs space-y-6">
+          <div class="flex items-center justify-between border-b border-gray-50 pb-4">
+            <h3 class="font-bold text-gray-900 text-sm flex items-center gap-2">
+              <i data-lucide="calculator" class="w-4 h-4 text-teal-600"></i>
+              Parameter Ahli Waris (KHI)
+            </h3>
+            <button onclick="resetCalculator()" class="p-1.5 rounded-lg border border-gray-100 text-gray-500 hover:text-teal-600 hover:border-teal-100 transition-colors" title="Mulai Ulang">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Total Harta -->
+          <div class="space-y-2">
+            <label class="text-xs font-bold text-gray-700 block">Harta Bersih Warisan (Rupiah)</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-400 font-bold text-xs">Rp</span>
+              <input type="number" id="waris-total-harta" value="100000000" class="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 text-sm font-semibold text-gray-800" />
+            </div>
+          </div>
+
+          <!-- Pewaris Gender -->
+          <div class="space-y-2">
+            <label class="text-xs font-bold text-gray-700 block">Jenis Kelamin Pewaris (Meninggal)</label>
+            <div class="grid grid-cols-2 gap-3">
+              <button onclick="setDeceasedGender('pria')" id="gender-pria" class="py-2.5 border rounded-xl text-xs font-semibold bg-teal-50 border-teal-500 text-teal-900 shadow-3xs">
+                👨 Pria (Ada Istri)
+              </button>
+              <button onclick="setDeceasedGender('wanita')" id="gender-wanita" class="py-2.5 border rounded-xl text-xs font-semibold bg-white border-gray-100 text-gray-600">
+                👩 Wanita (Ada Suami)
+              </button>
+            </div>
+          </div>
+
+          <!-- Ahli Waris Utama Checklist -->
+          <div class="space-y-4 pt-4 border-t border-gray-50">
+            <h4 class="text-xs font-bold text-gray-800 uppercase tracking-wider">Keluarga Dekat yang Hidup:</h4>
+
+            <!-- Pasangan -->
+            <div class="p-3 bg-gray-50/50 rounded-xl border border-gray-100" id="spouse-container">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" id="waris-has-istri" checked class="w-4.5 h-4.5 text-teal-600 border-gray-300 rounded focus:ring-teal-500 cursor-pointer" />
+                  <label for="waris-has-istri" class="text-xs font-semibold text-gray-700 cursor-pointer">Istri / Janda</label>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] text-gray-500">Jumlah Istri:</span>
+                  <input type="number" id="waris-num-istri" value="1" min="1" max="4" class="w-12 text-center py-1 border border-gray-200 rounded text-xs font-bold" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Anak Laki-Laki -->
+            <div class="flex items-center justify-between p-3 bg-gray-50/50 rounded-xl border border-gray-100">
+              <span class="text-xs font-semibold text-gray-700">Anak Laki-Laki</span>
+              <div class="flex items-center gap-2">
+                <button onclick="adjustCounter('boy', -1)" class="w-7 h-7 bg-white hover:bg-gray-100 border border-gray-200 rounded-lg text-sm font-bold flex items-center justify-center">-</button>
+                <span id="count-boy" class="w-8 text-center text-xs font-bold">1</span>
+                <button onclick="adjustCounter('boy', 1)" class="w-7 h-7 bg-white hover:bg-gray-100 border border-gray-200 rounded-lg text-sm font-bold flex items-center justify-center">+</button>
+              </div>
+            </div>
+
+            <!-- Anak Perempuan -->
+            <div class="flex items-center justify-between p-3 bg-gray-50/50 rounded-xl border border-gray-100">
+              <span class="text-xs font-semibold text-gray-700">Anak Perempuan</span>
+              <div class="flex items-center gap-2">
+                <button onclick="adjustCounter('girl', -1)" class="w-7 h-7 bg-white hover:bg-gray-100 border border-gray-200 rounded-lg text-sm font-bold flex items-center justify-center">-</button>
+                <span id="count-girl" class="w-8 text-center text-xs font-bold">1</span>
+                <button onclick="adjustCounter('girl', 1)" class="w-7 h-7 bg-white hover:bg-gray-100 border border-gray-200 rounded-lg text-sm font-bold flex items-center justify-center">+</button>
+              </div>
+            </div>
+
+            <!-- Orang Tua -->
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3 bg-gray-50/50 rounded-xl border border-gray-100 flex items-center gap-2">
+                <input type="checkbox" id="waris-has-ayah" checked class="w-4.5 h-4.5 text-teal-600 border-gray-300 rounded cursor-pointer" />
+                <label for="waris-has-ayah" class="text-xs font-semibold text-gray-700 cursor-pointer">Ayah Kandung</label>
+              </div>
+              <div class="p-3 bg-gray-50/50 rounded-xl border border-gray-100 flex items-center gap-2">
+                <input type="checkbox" id="waris-has-ibu" checked class="w-4.5 h-4.5 text-teal-600 border-gray-300 rounded cursor-pointer" />
+                <label for="waris-has-ibu" class="text-xs font-semibold text-gray-700 cursor-pointer">Ibu Kandung</label>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="calculateWaris()" class="w-full py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-bold transition-all shadow-md flex items-center justify-center gap-2">
+            <i data-lucide="calculator" class="w-4.5 h-4.5"></i>
+            Hitung Waris Sekarang
+          </button>
+        </div>
+
+        <!-- Output Panel -->
+        <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-gray-100 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-gray-50 pb-4 mb-5">
+              <h3 class="font-bold text-gray-900 text-sm">Rincian Pembagian Faraid</h3>
+              <span class="px-3 py-1 bg-teal-50 text-teal-700 border border-teal-100 rounded-full font-bold text-xs uppercase">Hasil KHI</span>
+            </div>
+
+            <div id="waris-results-list" class="space-y-3">
+              <!-- Result cards injected dynamically -->
+              <p class="text-center text-xs text-gray-400 py-12">Tekan "Hitung Waris Sekarang" untuk melihat kalkulasi.</p>
+            </div>
+          </div>
+
+          <div id="waris-explain-box" class="mt-6 pt-5 border-t border-gray-50 space-y-2 bg-teal-50/25 p-4 rounded-xl border border-teal-500/5 hidden">
+            <h4 class="text-xs font-bold text-teal-900 flex items-center gap-1.5">
+              <i data-lucide="info" class="w-4 h-4 text-teal-600"></i>
+              Catatan Faraid & KHI:
+            </h4>
+            <div id="waris-explain-lines" class="space-y-1.5 text-[11px] text-teal-900/80 leading-relaxed pl-1">
+              <!-- Explanations injected dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: Alur & Syarat Nikah -->
+      <section id="panel-checklist" class="panel-section hidden space-y-8">
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs">
+          <h3 class="text-lg font-bold text-gray-900 mb-6 flex items-center gap-2">
+            <i data-lucide="clipboard-list" class="w-5 h-5 text-teal-600"></i>
+            Alur & Tahapan Pendaftaran Nikah di KUA
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-6 relative">
+            <div class="flex flex-col items-center text-center space-y-1 p-2">
+              <div class="w-9 h-9 rounded-full bg-teal-50 text-teal-700 border border-teal-100 flex items-center justify-center font-bold text-xs">1</div>
+              <h4 class="font-bold text-xs text-gray-800">RT/RW & Desa</h4>
+              <p class="text-[10px] text-gray-500">Minta surat pengantar lalu urus form N1, N2, N4 di Kantor Kelurahan.</p>
+            </div>
+            <div class="flex flex-col items-center text-center space-y-1 p-2">
+              <div class="w-9 h-9 rounded-full bg-teal-50 text-teal-700 border border-teal-100 flex items-center justify-center font-bold text-xs">2</div>
+              <h4 class="font-bold text-xs text-gray-800">Cek Kesehatan</h4>
+              <p class="text-[10px] text-gray-500">Pemeriksaan kesehatan, imunisasi TT di Puskesmas, dan daftar Elsimil.</p>
+            </div>
+            <div class="flex flex-col items-center text-center space-y-1 p-2">
+              <div class="w-9 h-9 rounded-full bg-teal-50 text-teal-700 border border-teal-100 flex items-center justify-center font-bold text-xs">3</div>
+              <h4 class="font-bold text-xs text-gray-800">Daftar KUA</h4>
+              <p class="text-[10px] text-gray-500">Kirim berkas ke KUA tujuan paling lambat 10 hari kerja sebelum akad.</p>
+            </div>
+            <div class="flex flex-col items-center text-center space-y-1 p-2">
+              <div class="w-9 h-9 rounded-full bg-teal-50 text-teal-700 border border-teal-100 flex items-center justify-center font-bold text-xs">4</div>
+              <h4 class="font-bold text-xs text-gray-800">Pemeriksaan</h4>
+              <p class="text-[10px] text-gray-500">Verifikasi dokumen bersama wali, calon pengantin, dan saksi di KUA.</p>
+            </div>
+            <div class="flex flex-col items-center text-center space-y-1 p-2">
+              <div class="w-9 h-9 rounded-full bg-teal-50 text-teal-700 border border-teal-100 flex items-center justify-center font-bold text-xs">5</div>
+              <h4 class="font-bold text-xs text-gray-800">Akad Nikah</h4>
+              <p class="text-[10px] text-gray-500">GRATIS di balai nikah KUA pada hari/jam kerja, atau Rp600.000 di luar kantor.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left settings -->
+          <div class="lg:col-span-4 bg-white p-6 rounded-2xl border border-gray-100 shadow-xs space-y-5">
+            <h3 class="font-bold text-sm text-gray-800 uppercase tracking-widest border-b border-gray-50 pb-3">Profil Pengantin</h3>
+            
+            <div class="space-y-4">
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" id="chk-under21" onchange="renderChecklist()" class="w-4 h-4 text-teal-600 rounded" />
+                <span class="text-xs text-gray-700 font-medium">Usia di bawah 21 tahun</span>
+              </label>
+              
+              <div class="space-y-1.5">
+                <span class="text-xs font-bold text-gray-600 block">Status Pernikahan Sebelumnya:</span>
+                <select id="chk-status" onchange="renderChecklist()" class="w-full text-xs p-2.5 border border-gray-200 rounded-lg">
+                  <option value="single">Belum Pernah Menikah</option>
+                  <option value="cerai-hidup">Duda / Janda (Cerai Hidup)</option>
+                  <option value="cerai-mati">Duda / Janda (Cerai Mati)</option>
+                </select>
+              </div>
+
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" id="chk-different-kua" onchange="renderChecklist()" class="w-4 h-4 text-teal-600 rounded" />
+                <span class="text-xs text-gray-700 font-medium">Nikah di luar kec. domisili</span>
+              </label>
+
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" id="chk-tni" onchange="renderChecklist()" class="w-4 h-4 text-teal-600 rounded" />
+                <span class="text-xs text-gray-700 font-medium">Anggota TNI/Polri Aktif</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Right checklist list -->
+          <div class="lg:col-span-8 bg-white p-6 rounded-2xl border border-gray-100 shadow-xs space-y-6">
+            <div class="border-b border-gray-50 pb-4">
+              <h3 class="font-bold text-gray-900 text-sm">Persyaratan Berkas Resmi KUA</h3>
+              <p class="text-xs text-gray-500 mt-1">Siapkan berkas-berkas berikut untuk dibawa ke KUA tujuan Anda:</p>
+            </div>
+
+            <div id="checklist-results" class="space-y-3.5">
+              <!-- Checklist items generated dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: Wali Nikah Checker -->
+      <section id="panel-wali" class="panel-section hidden">
+        <div class="max-w-2xl mx-auto bg-white p-6 rounded-2xl border border-gray-100 shadow-xs">
+          <div class="flex items-center gap-2 border-b border-gray-50 pb-4 mb-6">
+            <i data-lucide="users" class="w-5 h-5 text-teal-600"></i>
+            <div>
+              <h3 class="font-bold text-gray-900 text-sm">Wali Nikah Checker</h3>
+              <p class="text-xs text-gray-500 mt-1">Identifikasi urutan wali nasab perempuan berdasarkan KHI Pasal 21.</p>
+            </div>
+          </div>
+
+          <!-- Quiz Interactive Panel -->
+          <div id="wali-quiz-box" class="space-y-5 py-2">
+            <div id="wali-progress-text" class="flex justify-between text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+              <span>Analisis Wali</span>
+              <span>Langkah 1</span>
+            </div>
+            
+            <div class="bg-gray-50 p-5 rounded-xl border border-gray-100">
+              <h4 id="wali-question" class="text-xs md:text-sm font-bold text-gray-800 leading-relaxed">
+                Loading Pertanyaan...
+              </h4>
+            </div>
+
+            <div id="wali-options-container" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+              <!-- Option buttons injected here -->
+            </div>
+
+            <div class="flex justify-between items-center pt-4 border-t border-gray-50 text-xs">
+              <button onclick="prevWaliStep()" id="wali-back-btn" class="px-4 py-2 border border-gray-200 text-gray-500 rounded-lg hover:bg-gray-50 hidden">Kembali</button>
+              <button onclick="resetWaliQuiz()" class="text-teal-600 font-bold hover:underline">Mulai Ulang</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: Direktori KUA Banjarbaru -->
+      <section id="panel-kua" class="panel-section hidden space-y-6">
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="px-3 py-1 text-xs font-bold bg-teal-50 text-teal-700 rounded-full border border-teal-100 uppercase tracking-widest">Layanan Lokal</span>
+              <h2 class="text-xl font-bold text-gray-900 mt-2">Direktori Kantor Urusan Agama (KUA) Banjarbaru</h2>
+              <p class="text-sm text-gray-500 mt-1">Daftar lokasi resmi KUA Kecamatan se-Kota Banjarbaru, Kalimantan Selatan.</p>
+            </div>
+          </div>
+
+          <div class="relative mt-5">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
+              <i data-lucide="search" class="w-5 h-5"></i>
+            </span>
+            <input type="text" id="kua-search" oninput="searchKua()" placeholder="Cari KUA Kecamatan..." class="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 text-sm bg-gray-50/40" />
+          </div>
+        </div>
+
+        <div id="kua-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- KUA cards generated dynamically -->
+        </div>
+      </section>
+
+      <!-- TAB: Simulasi Pendaftaran -->
+      <section id="panel-submit" class="panel-section hidden max-w-xl mx-auto">
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs space-y-5">
+          <div class="border-b border-gray-50 pb-4">
+            <h3 class="font-bold text-gray-900 text-sm">Simulasi Pendaftaran & Jadwal Nikah</h3>
+            <p class="text-xs text-gray-500 mt-1">Kirim data simulasi pendaftaran Anda untuk dicatat di Google Sheets KUA.</p>
+          </div>
+
+          <form id="pendaftaran-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold text-gray-700">Nama Calon Pengantin</label>
+              <input type="text" id="form-nama" required placeholder="Contoh: Muhammad Yusuf" class="w-full p-3 border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-teal-500/20" />
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold text-gray-700">Alamat Email</label>
+              <input type="email" id="form-email" required placeholder="Contoh: yusuf@gmail.com" class="w-full p-3 border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-teal-500/20" />
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold text-gray-700">KUA Kecamatan Tujuan (Banjarbaru)</label>
+              <select id="form-kua" class="w-full p-3 border border-gray-200 rounded-xl text-xs">
+                <option value="KUA Cempaka">KUA Kecamatan Cempaka</option>
+                <option value="KUA Liang Anggang">KUA Kecamatan Liang Anggang</option>
+                <option value="KUA Landasan Ulin">KUA Kecamatan Landasan Ulin</option>
+                <option value="KUA Banjarbaru Utara">KUA Kecamatan Banjarbaru Utara</option>
+                <option value="KUA Banjarbaru Selatan">KUA Kecamatan Banjarbaru Selatan</option>
+              </select>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold text-gray-700">Catatan Tambahan / Tanggal Rencana</label>
+              <textarea id="form-catatan" rows="3" placeholder="Contoh: Rencana nikah Oktober 2026, di balai nikah KUA" class="w-full p-3 border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-teal-500/20"></textarea>
+            </div>
+
+            <button type="submit" id="submit-btn" class="w-full py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-bold shadow transition-all">
+              Kirim Data Pendaftaran
+            </button>
+          </form>
+
+          <div id="form-message" class="text-center text-xs p-3.5 rounded-xl hidden"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-gray-100 mt-12 py-6 px-4">
+    <div class="max-w-7xl w-full mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+      <div class="flex items-center gap-2">
+        <i data-lucide="building-2" class="w-4 h-4 text-gray-300"></i>
+        <span>&copy; 2026 <strong>Smart KUA Banjarbaru</strong>. Seluruh hak cipta dilindungi undang-undang.</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://simkah.kemenag.go.id" target="_blank" class="hover:text-teal-600 font-semibold flex items-center gap-1">
+          SIMKAH Kemenag <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Local data backup for offline/standalone execution
+    const kuaList = [
+      { id: "cempaka", name: "KUA Kecamatan Cempaka", address: "Jl. H. Mistar Cokrokusumo No. 58, Kelurahan Cempaka, Kecamatan Cempaka, Kota Banjarbaru, Kalimantan Selatan 70732.", phone: "0811-5555-xxx", schedule: "Senin - Kamis (07.30 - 16.00), Jumat (07.30 - 16.30)" },
+      { id: "liang-anggang", name: "KUA Kecamatan Liang Anggang", address: "Kelurahan Landasan Ulin Barat, Kecamatan Liang Anggang, Kota Banjarbaru, Kalimantan Selatan 70723.", phone: "0811-5555-xxx", schedule: "Senin - Kamis (07.30 - 16.00), Jumat (07.30 - 16.30)" },
+      { id: "landasan-ulin", name: "KUA Kecamatan Landasan Ulin", address: "Jl. Trikora No. 195, Kelurahan Guntung Manggis, Kecamatan Landasan Ulin, Kota Banjarbaru, Kalimantan Selatan 70721.", phone: "0811-5555-xxx", schedule: "Senin - Kamis (07.30 - 16.00), Jumat (07.30 - 16.30)" },
+      { id: "banjarbaru-utara", name: "KUA Kecamatan Banjarbaru Utara", address: "Jl. Melati, Kelurahan Komet, Kecamatan Banjarbaru Utara, Kota Banjarbaru, Kalimantan Selatan 70714.", phone: "0811-5555-xxx", schedule: "Senin - Kamis (07.30 - 16.00), Jumat (07.30 - 16.30)" },
+      { id: "banjarbaru-selatan", name: "KUA Kecamatan Banjarbaru Selatan", address: "Jl. Kerinci No. 19, Kelurahan Guntung Manggis, Kecamatan Landasan Ulin (wilayah kerja KUA Banjarbaru Selatan), Kota Banjarbaru, Kalimantan Selatan 70714.", phone: "0811-5555-xxx", schedule: "Senin - Kamis (07.30 - 16.00), Jumat (07.30 - 16.30)" }
+    ];
+
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Tab switcher
+    function switchTab(tabId) {
+      document.querySelectorAll('.panel-section').forEach(p => p.classList.add('hidden'));
+      document.getElementById('panel-' + tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.className = 'tab-btn flex items-center gap-2 px-4.5 py-3 rounded-xl text-xs font-bold transition-all duration-200 text-gray-500 hover:text-gray-900 hover:bg-gray-50';
+      });
+      const activeBtn = document.getElementById('tab-' + tabId);
+      activeBtn.className = 'tab-btn flex items-center gap-2 px-4.5 py-3 rounded-xl text-xs font-bold transition-all duration-200 bg-teal-600 text-white shadow-xs';
+      
+      // Refresh icons
+      lucide.createIcons();
+    }
+
+    // --- Waris Calculator State ---
+    let deceasedGender = "pria";
+    let counterState = { boy: 1, girl: 1 };
+
+    function setDeceasedGender(gender) {
+      deceasedGender = gender;
+      const maleBtn = document.getElementById('gender-pria');
+      const femaleBtn = document.getElementById('gender-wanita');
+      const spouseContainer = document.getElementById('spouse-container');
+
+      if (gender === 'pria') {
+        maleBtn.className = "py-2.5 border rounded-xl text-xs font-semibold bg-teal-50 border-teal-500 text-teal-900 shadow-3xs";
+        femaleBtn.className = "py-2.5 border rounded-xl text-xs font-semibold bg-white border-gray-100 text-gray-600";
+        spouseContainer.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <input type="checkbox" id="waris-has-istri" checked class="w-4.5 h-4.5 text-teal-600 border-gray-300 rounded focus:ring-teal-500 cursor-pointer" />
+              <label for="waris-has-istri" class="text-xs font-semibold text-gray-700 cursor-pointer">Istri / Janda</label>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] text-gray-500">Jumlah Istri:</span>
+              <input type="number" id="waris-num-istri" value="1" min="1" max="4" class="w-12 text-center py-1 border border-gray-200 rounded text-xs font-bold" />
+            </div>
+          </div>
+        `;
+      } else {
+        femaleBtn.className = "py-2.5 border rounded-xl text-xs font-semibold bg-teal-50 border-teal-500 text-teal-900 shadow-3xs";
+        maleBtn.className = "py-2.5 border rounded-xl text-xs font-semibold bg-white border-gray-100 text-gray-600";
+        spouseContainer.innerHTML = `
+          <div class="flex items-center gap-2">
+            <input type="checkbox" id="waris-has-suami" checked class="w-4.5 h-4.5 text-teal-600 border-gray-300 rounded cursor-pointer" />
+            <label for="waris-has-suami" class="text-xs font-semibold text-gray-700 cursor-pointer">Suami / Duda</label>
+          </div>
+        `;
+      }
+    }
+
+    function adjustCounter(type, change) {
+      counterState[type] = Math.max(0, counterState[type] + change);
+      document.getElementById('count-' + type).innerText = counterState[type];
+    }
+
+    function formatCurrency(val) {
+      return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(val);
+    }
+
+    function calculateWaris() {
+      const data = {
+        totalHarta: parseFloat(document.getElementById('waris-total-harta').value) || 0,
+        deceasedGender: deceasedGender,
+        hasSuami: document.getElementById('waris-has-suami') ? document.getElementById('waris-has-suami').checked : false,
+        hasIstri: document.getElementById('waris-has-istri') ? document.getElementById('waris-has-istri').checked : false,
+        numIstri: document.getElementById('waris-num-istri') ? parseInt(document.getElementById('waris-num-istri').value) || 1 : 1,
+        numAnakLaki: counterState.boy,
+        numAnakPerempuan: counterState.girl,
+        hasAyah: document.getElementById('waris-has-ayah').checked,
+        hasIbu: document.getElementById('waris-has-ibu').checked
+      };
+
+      // Call Google Apps Script backend if available, fallback to client calculation
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(renderWarisResults)
+          .calculateWarisServer(data);
+      } else {
+        // Fallback Client Calculation (Local implementation matching backend)
+        const sim = simulateWarisLocal(data);
+        renderWarisResults(sim);
+      }
+    }
+
+    function renderWarisResults(res) {
+      const list = document.getElementById('waris-results-list');
+      const explainBox = document.getElementById('waris-explain-box');
+      const explainLines = document.getElementById('waris-explain-lines');
+
+      if (!res.results || res.results.length === 0) {
+        list.innerHTML = `<p class="text-center text-xs text-gray-400 py-12">Masukkan nominal harta yang valid.</p>`;
+        explainBox.classList.add('hidden');
+        return;
+      }
+
+      let html = "";
+      res.results.forEach((item, idx) => {
+        html += `
+          <div class="flex items-center justify-between p-3.5 border border-gray-100 hover:border-teal-500/10 hover:bg-teal-50/5 rounded-xl transition-all">
+            <div class="flex items-center gap-3">
+              <span class="w-3 h-3 rounded-full bg-teal-600"></span>
+              <div>
+                <h4 class="text-xs font-bold text-gray-800">${item.heir}</h4>
+                <span class="text-[10px] text-gray-500">Porsi Bagian: <strong>${item.portion}</strong></span>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-bold text-teal-700 block">${formatCurrency(item.amount)}</span>
+            </div>
+          </div>
+        `;
+      });
+      list.innerHTML = html;
+
+      if (res.explain && res.explain.length > 0) {
+        explainBox.classList.remove('hidden');
+        let explainHtml = "";
+        res.explain.forEach(line => {
+          explainHtml += `<p class="pl-1.5 border-l-2 border-teal-500/30">${line}</p>`;
+        });
+        explainLines.innerHTML = explainHtml;
+      } else {
+        explainBox.classList.add('hidden');
+      }
+    }
+
+    function simulateWarisLocal(data) {
+      // Direct JS translation for standalone/offline preview modes
+      let totalAmount = data.totalHarta;
+      let results = [];
+      let explain = [];
+      let hasChildren = (data.numAnakLaki > 0 || data.numAnakPerempuan > 0);
+      
+      let shareSuami = 0, shareIstri = 0, shareIbu = 0, shareAyah = 0;
+
+      if (data.deceasedGender === "wanita" && data.hasSuami) {
+        shareSuami = hasChildren ? 0.25 : 0.5;
+        explain.push(`Suami (Duda) mendapat ${hasChildren ? '1/4' : '1/2'} bagian.`);
+      }
+      if (data.deceasedGender === "pria" && data.hasIstri) {
+        shareIstri = hasChildren ? 0.125 : 0.25;
+        explain.push(`Istri (Janda) mendapat ${hasChildren ? '1/8' : '1/4'} bagian.`);
+      }
+      if (data.hasIbu) {
+        shareIbu = hasChildren ? 1/6 : 1/3;
+        explain.push(`Ibu Kandung mendapat ${hasChildren ? '1/6' : '1/3'} bagian.`);
+      }
+      if (data.hasAyah && hasChildren) {
+        shareAyah = 1/6;
+        explain.push("Ayah Kandung mendapat 1/6 bagian.");
+      }
+
+      let sisa = 1 - (shareSuami + shareIstri + shareIbu + shareAyah);
+      if (sisa < 0) sisa = 0;
+
+      if (data.deceasedGender === "wanita" && data.hasSuami) results.push({ heir: "Suami (Duda)", portion: (shareSuami*100).toFixed(1)+"%", amount: totalAmount * shareSuami });
+      if (data.deceasedGender === "pria" && data.hasIstri) results.push({ heir: "Istri (Janda)", portion: (shareIstri*100).toFixed(1)+"%", amount: totalAmount * shareIstri });
+      if (data.hasIbu) results.push({ heir: "Ibu Kandung", portion: (shareIbu*100).toFixed(1)+"%", amount: totalAmount * shareIbu });
+      if (data.hasAyah && hasChildren) results.push({ heir: "Ayah Kandung", portion: (shareAyah*100).toFixed(1)+"%", amount: totalAmount * shareAyah });
+      if (data.hasAyah && !hasChildren) {
+        results.push({ heir: "Ayah Kandung (Sisa)", portion: (sisa*100).toFixed(1)+"%", amount: totalAmount * sisa });
+        sisa = 0;
+      }
+
+      if (hasChildren && sisa > 0) {
+        if (data.numAnakLaki > 0 && data.numAnakPerempuan === 0) {
+          let perBoy = sisa / data.numAnakLaki;
+          for(let i=1; i<=data.numAnakLaki; i++) results.push({ heir: `Anak Laki-Laki ${i}`, portion: (perBoy*100).toFixed(1)+"%", amount: totalAmount * perBoy });
+        } else if (data.numAnakLaki === 0 && data.numAnakPerempuan > 0) {
+          let perGirl = sisa / data.numAnakPerempuan;
+          for(let i=1; i<=data.numAnakPerempuan; i++) results.push({ heir: `Anak Perempuan ${i}`, portion: (perGirl*100).toFixed(1)+"%", amount: totalAmount * perGirl });
+        } else {
+          let totalU = (data.numAnakLaki * 2) + data.numAnakPerempuan;
+          let unit = sisa / totalU;
+          for(let i=1; i<=data.numAnakLaki; i++) results.push({ heir: `Anak Laki-Laki ${i}`, portion: ((unit*2)*100).toFixed(1)+"%", amount: totalAmount * (unit*2) });
+          for(let i=1; i<=data.numAnakPerempuan; i++) results.push({ heir: `Anak Perempuan ${i}`, portion: (unit*100).toFixed(1)+"%", amount: totalAmount * unit });
+        }
+      }
+
+      return { results, explain };
+    }
+
+    function resetCalculator() {
+      document.getElementById('waris-total-harta').value = "100000000";
+      setDeceasedGender('pria');
+      counterState = { boy: 1, girl: 1 };
+      document.getElementById('count-boy').innerText = "1";
+      document.getElementById('count-girl').innerText = "1";
+      document.getElementById('waris-has-ayah').checked = true;
+      document.getElementById('waris-has-ibu').checked = true;
+      document.getElementById('waris-results-list').innerHTML = `<p class="text-center text-xs text-gray-400 py-12">Tekan "Hitung Waris Sekarang" untuk melihat kalkulasi.</p>`;
+      document.getElementById('waris-explain-box').classList.add('hidden');
+    }
+
+    // --- Marriage Checklist ---
+    function renderChecklist() {
+      const under21 = document.getElementById('chk-under21').checked;
+      const status = document.getElementById('chk-status').value;
+      const differentKua = document.getElementById('chk-different-kua').checked;
+      const tni = document.getElementById('chk-tni').checked;
+
+      const docs = [
+        { title: "Surat Pengantar Nikah (Model N1)", desc: "Dikeluarkan oleh Desa/Kelurahan domisili." },
+        { title: "Surat Permohonan Kehendak Nikah (Model N2)", desc: "Formulir kehendak nikah dari KUA." },
+        { title: "Surat Persetujuan Mempelai (Model N4)", desc: "Pernyataan sukarela bermaterai dari kedua pihak." },
+        { title: "Fotokopi KTP, KK & Akta Kelahiran", desc: "Masing-masing 2 lembar untuk calon pengantin dan orang tua." },
+        { title: "Pas Foto 2x3 & 4x6 (Background Biru)", desc: "Foto formal rapi background biru." },
+        { title: "Sertifikat Layak Kawin / Elsimil", desc: "Bukti imunisasi dan cek kesehatan pra-nikah dari Puskesmas." }
+      ];
+
+      if (under21) {
+        docs.push({ title: "Surat Izin Orang Tua (Model N5)", desc: "Bagi calon pengantin berusia di bawah 21 tahun." });
+      }
+      if (status === "cerai-hidup") {
+        docs.push({ title: "Akta Cerai Asli", desc: "Dari Pengadilan Agama untuk membuktikan masa iddah selesai." });
+      } else if (status === "cerai-mati") {
+        docs.push({ title: "Surat Kematian Suami/Istri (Model N6)", desc: "Menunjukkan status duda/janda cerai mati." });
+      }
+      if (differentKua) {
+        docs.push({ title: "Surat Rekomendasi Nikah", desc: "Dari KUA kecamatan asal jika menumpang akad di wilayah lain." });
+      }
+      if (tni) {
+        docs.push({ title: "Izin Kawin Komandan", desc: "Persetujuan resmi kesatuan bagi anggota aktif." });
+      }
+
+      let html = "";
+      docs.forEach(doc => {
+        html += `
+          <div class="flex items-start gap-3.5 p-4 border border-gray-50 hover:bg-teal-50/10 rounded-xl transition-all">
+            <div class="w-5 h-5 rounded bg-teal-50 text-teal-600 flex items-center justify-center mt-0.5 border border-teal-100">
+              <i data-lucide="check" class="w-3.5 h-3.5"></i>
+            </div>
+            <div>
+              <h4 class="text-xs font-bold text-gray-800">${doc.title}</h4>
+              <p class="text-[11px] text-gray-500 mt-0.5">${doc.desc}</p>
+            </div>
+          </div>
+        `;
+      });
+      document.getElementById('checklist-results').innerHTML = html;
+      lucide.createIcons();
+    }
+
+    // --- Wali Checker Quiz ---
+    const waliQuiz = [
+      {
+        id: 0,
+        question: "Apakah Ayah Kandung calon mempelai wanita masih hidup dan memenuhi syarat (Muslim, Baligh, Berakal)?",
+        options: [
+          { label: "Ya, Hidup & Memenuhi Syarat", result: { title: "Wali Nasab: Ayah Kandung", desc: "Wali utama adalah Ayah Kandung Anda. Beliau yang paling berhak atau mewakilkan ke KUA." } },
+          { label: "Tidak (Sudah Wafat / Berbeda Agama / Hilang)", next: 1 }
+        ]
+      },
+      {
+        id: 1,
+        question: "Apakah Kakek (Ayah dari Ayah Kandung) masih hidup dan memenuhi syarat?",
+        options: [
+          { label: "Ya, Kakek Masih Hidup", result: { title: "Wali Nasab: Kakek (Ayah dari Ayah)", desc: "Kakek berhak bertindak sebagai wali nasab menggantikan Ayah Kandung." } },
+          { label: "Tidak Ada", next: 2 }
+        ]
+      },
+      {
+        id: 2,
+        question: "Apakah memiliki Saudara Laki-laki Kandung (Seayah Seibu)?",
+        options: [
+          { label: "Ya, Ada", result: { title: "Wali Nasab: Saudara Laki-Laki Kandung", desc: "Kakak atau adik laki-laki kandung yang sudah baligh berhak menjadi wali nikah." } },
+          { label: "Tidak Ada", next: 3 }
+        ]
+      },
+      {
+        id: 3,
+        question: "Apakah ada Saudara Laki-laki Seayah (Satu Ayah Beda Ibu)?",
+        options: [
+          { label: "Ya, Ada", result: { title: "Wali Nasab: Saudara Laki-Laki Seayah", desc: "Saudara laki-laki seayah bertindak sebagai wali nikah." } },
+          { label: "Tidak Ada / Tidak Berhak", result: { title: "Wali Hakim KUA", desc: "Jika semua garis wali nasab tidak ada, Anda dipersilakan mendaftar menggunakan Wali Hakim (Kepala KUA Kecamatan setempat)." } }
+        ]
+      }
+    ];
+
+    let currentWaliIdx = 0;
+    let waliHistory = [];
+
+    function renderWaliQuiz() {
+      const step = waliQuiz[currentWaliIdx];
+      document.getElementById('wali-progress-text').innerHTML = `<span>Analisis Wali</span> <span>Langkah ${currentWaliIdx + 1}</span>`;
+      document.getElementById('wali-question').innerText = step.question;
+
+      let html = "";
+      step.options.forEach((opt, idx) => {
+        html += `
+          <button onclick="handleWaliOption(${idx})" class="p-3.5 border border-gray-100 hover:border-teal-500/30 hover:bg-teal-50/5 rounded-xl text-xs font-semibold text-gray-700 text-left transition-all flex items-center justify-between">
+            <span>${opt.label}</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-teal-600"></i>
+          </button>
+        `;
+      });
+      document.getElementById('wali-options-container').innerHTML = html;
+      
+      const backBtn = document.getElementById('wali-back-btn');
+      if (waliHistory.length > 0) {
+        backBtn.classList.remove('hidden');
+      } else {
+        backBtn.classList.add('hidden');
+      }
+      lucide.createIcons();
+    }
+
+    function handleWaliOption(optIdx) {
+      const step = waliQuiz[currentWaliIdx];
+      const selected = step.options[optIdx];
+
+      if (selected.result) {
+        // Show result
+        document.getElementById('wali-quiz-box').innerHTML = `
+          <div class="max-w-md mx-auto text-center space-y-4 py-6">
+            <div class="w-12 h-12 bg-teal-50 border border-teal-100 text-teal-600 rounded-full flex items-center justify-center mx-auto">
+              <i data-lucide="check-circle" class="w-7 h-7"></i>
+            </div>
+            <div class="space-y-1.5">
+              <span class="text-[10px] font-bold text-teal-600 uppercase tracking-widest block">Rekomendasi Perwalian</span>
+              <h4 class="text-base font-extrabold text-gray-900">${selected.result.title}</h4>
+              <p class="text-xs text-gray-600 leading-relaxed">${selected.result.desc}</p>
+            </div>
+            <button onclick="resetWaliQuiz()" class="px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs rounded-xl transition-all shadow-xs">Mulai Ulang Analisis</button>
+          </div>
+        `;
+        lucide.createIcons();
+      } else if (selected.next !== undefined) {
+        waliHistory.push(currentWaliIdx);
+        currentWaliIdx = selected.next;
+        renderWaliQuiz();
+      }
+    }
+
+    function prevWaliStep() {
+      if (waliHistory.length > 0) {
+        currentWaliIdx = waliHistory.pop();
+        renderWaliQuiz();
+      }
+    }
+
+    function resetWaliQuiz() {
+      currentWaliIdx = 0;
+      waliHistory = [];
+      document.getElementById('wali-quiz-box').innerHTML = `
+        <div id="wali-progress-text" class="flex justify-between text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+          <span>Analisis Wali</span>
+          <span>Langkah 1</span>
+        </div>
+        
+        <div class="bg-gray-50 p-5 rounded-xl border border-gray-100">
+          <h4 id="wali-question" class="text-xs md:text-sm font-bold text-gray-800 leading-relaxed">
+            Loading Pertanyaan...
+          </h4>
+        </div>
+
+        <div id="wali-options-container" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2"></div>
+
+        <div class="flex justify-between items-center pt-4 border-t border-gray-50 text-xs">
+          <button onclick="prevWaliStep()" id="wali-back-btn" class="px-4 py-2 border border-gray-200 text-gray-500 rounded-lg hover:bg-gray-50 hidden">Kembali</button>
+          <button onclick="resetWaliQuiz()" class="text-teal-600 font-bold hover:underline">Mulai Ulang</button>
+        </div>
+      `;
+      renderWaliQuiz();
+    }
+
+    // --- KUA Directory ---
+    function renderKuaGrid(filteredList) {
+      let html = "";
+      filteredList.forEach(kua => {
+        html += `
+          <div class="bg-white p-5 rounded-2xl border border-gray-100 hover:border-teal-500/20 hover:shadow-2xs transition-all duration-200 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between">
+                <div class="p-2 bg-teal-50 text-teal-600 rounded-lg">
+                  <i data-lucide="building" class="w-4.5 h-4.5"></i>
+                </div>
+                <span class="px-2 py-0.5 text-[9px] font-bold bg-gray-100 text-gray-600 rounded">Kemenag</span>
+              </div>
+              <div>
+                <h4 class="font-bold text-gray-900 text-xs md:text-sm leading-snug">${kua.name}</h4>
+                <p class="text-[10px] text-gray-400 mt-0.5">Banjarbaru, Kalimantan Selatan</p>
+              </div>
+              <hr class="border-gray-50" />
+              <div class="space-y-2 text-xs text-gray-600">
+                <p class="flex items-start gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-teal-600 shrink-0 mt-0.5"></i><span>${kua.address}</span></p>
+                <p class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-gray-400 shrink-0"></i><span>${kua.schedule}</span></p>
+                <p class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-gray-400 shrink-0"></i><span>${kua.phone}</span></p>
+              </div>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(kua.name + ' ' + kua.address)}" target="_blank" class="w-full py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-center text-xs font-bold transition-all shadow-3xs flex items-center justify-center gap-1.5">
+              <i data-lucide="navigation" class="w-3.5 h-3.5"></i> Buka Peta Google
+            </a>
+          </div>
+        `;
+      });
+      document.getElementById('kua-grid').innerHTML = html || `<p class="col-span-full text-center text-xs text-gray-400 py-10">KUA tidak ditemukan.</p>`;
+      lucide.createIcons();
+    }
+
+    function searchKua() {
+      const q = document.getElementById('kua-search').value.toLowerCase();
+      const filtered = kuaList.filter(k => k.name.toLowerCase().includes(q) || k.address.toLowerCase().includes(q));
+      renderKuaGrid(filtered);
+    }
+
+    // --- Form Submit to Google Sheets ---
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submit-btn');
+      const msg = document.getElementById('form-message');
+
+      const data = {
+        nama: document.getElementById('form-nama').value,
+        email: document.getElementById('form-email').value,
+        kua: document.getElementById('form-kua').value,
+        catatan: document.getElementById('form-catatan').value
+      };
+
+      btn.disabled = true;
+      btn.innerText = "Mengirim...";
+
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler((res) => {
+            btn.disabled = false;
+            btn.innerText = "Kirim Data Pendaftaran";
+            msg.className = "text-center text-xs p-3.5 rounded-xl block bg-emerald-50 text-emerald-900 border border-emerald-100";
+            msg.innerText = res.message;
+            document.getElementById('pendaftaran-form').reset();
+          })
+          .submitPendaftaranToSheet(data);
+      } else {
+        // Fallback for offline preview
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.innerText = "Kirim Data Pendaftaran";
+          msg.className = "text-center text-xs p-3.5 rounded-xl block bg-emerald-50 text-emerald-900 border border-emerald-100";
+          msg.innerText = "Sukses (Offline Simulasi): Data terkirim! Hubungkan script ke Google Spreadsheet Anda untuk pencatatan riil.";
+          document.getElementById('pendaftaran-form').reset();
+        }, 1000);
+      }
+    }
+
+    // Initial page load
+    window.onload = function() {
+      renderChecklist();
+      renderWaliQuiz();
+      renderKuaGrid(kuaList);
+    };
+  </script>
+</body>
+</html>

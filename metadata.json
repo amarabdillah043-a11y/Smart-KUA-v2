@@ -1,0 +1,6 @@
+{
+  "name": "Smart KUA",
+  "description": "AI Konsultan Hukum Perkawinan Islam & Layanan KUA berbasis UU Perkawinan dan Kompilasi Hukum Islam",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
